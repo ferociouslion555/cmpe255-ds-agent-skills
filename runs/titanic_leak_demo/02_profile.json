@@ -176,7 +176,7 @@
       "Q": 55
     }
   },
-  "leak_score": {
+  "aux_score": {
     "dtype": "float64",
     "is_numeric": true,
     "missing_pct": 0.0,

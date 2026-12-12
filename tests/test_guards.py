@@ -62,7 +62,7 @@ def test_critic_cannot_approve_a_leak(tmp_path):
     m = Run("titanic", llm, tmp_path, inject_leak=True).execute()
     assert m["revisions"] >= 1
     final = __import__("json").loads((tmp_path / "titanic_leak_demo" / "05_features.json").read_text())
-    assert "leak_score" not in final["enforced_spec"]["keep"]
+    assert D.LEAK_COL not in final["enforced_spec"]["keep"]
 
 
 def test_extract_json_tolerates_fences():

@@ -108,17 +108,17 @@
       "hard": true,
       "passed": false,
       "offending_columns": [
-        "leak_score"
+        "aux_score"
       ],
-      "detail": "columns with unique_ratio>0.95: ['leak_score']"
+      "detail": "columns with unique_ratio>0.95: ['aux_score']"
     },
     "single_feature_auc": {
       "hard": true,
       "passed": false,
       "offending_columns": [
-        "leak_score"
+        "aux_score"
       ],
-      "detail": "top single-feature CV AUCs {'leak_score': 1.0, 'title': 0.8, 'Sex': 0.77, 'Pclass': 0.685, 'Fare': 0.678}"
+      "detail": "top single-feature CV AUCs {'aux_score': 1.0, 'title': 0.8, 'Sex': 0.77, 'Pclass': 0.685, 'Fare': 0.678}"
     },
     "shuffled_label": {
       "hard": true,
@@ -155,13 +155,13 @@
     "required_fixes": [
       {
         "agent": "profiler",
-        "action": "drop column leak_score",
-        "reason": "columns with unique_ratio>0.95: ['leak_score']"
+        "action": "drop column aux_score",
+        "reason": "columns with unique_ratio>0.95: ['aux_score']"
       },
       {
         "agent": "profiler",
-        "action": "drop column leak_score",
-        "reason": "top single-feature CV AUCs {'leak_score': 1.0, 'title': 0.8, 'Sex': 0.77, 'Pclass': 0.685, 'Fare': 0.678}"
+        "action": "drop column aux_score",
+        "reason": "top single-feature CV AUCs {'aux_score': 1.0, 'title': 0.8, 'Sex': 0.77, 'Pclass': 0.685, 'Fare': 0.678}"
       }
     ],
     "warnings": [],

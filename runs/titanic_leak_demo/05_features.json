@@ -9,86 +9,85 @@
         ],
         "name": "family_size",
         "type": "numeric",
-        "why": "family size may influence survival chances, as larger families could have different evacuation strategies or priorities"
+        "why": "Family size may influence survival chances, as larger families could have more resources or support."
       },
       {
         "op": "log1p",
         "column": "Fare",
         "name": "log_fare",
         "type": "numeric",
-        "why": "log transformation can help reduce skewness and improve the relationship between Fare and survival"
+        "why": "Log transformation can help normalize the Fare distribution and capture its moderate positive correlation with survival."
       },
       {
         "op": "missing_flag",
-        "column": "Cabin",
-        "name": "cabin_missing",
+        "column": "Age",
+        "name": "age_missing",
         "type": "categorical",
-        "why": "missing cabin information might indicate lower socioeconomic status, which could be related to survival"
-      },
-      {
-        "op": "title_from_text",
-        "column": "Name",
-        "name": "title",
-        "type": "categorical",
-        "why": "titles may encode social status or gender, which could be correlated with survival"
+        "why": "Missing age values might indicate a specific demographic or group with distinct survival characteristics."
       }
     ],
     "drop_after_engineering": [
       "Name",
-      "Cabin"
+      "Ticket",
+      "Cabin",
+      "PassengerId",
+      "aux_score"
     ],
-    "rationale": "The proposed features aim to capture additional information from existing columns, such as family size, socioeconomic status, and social status, which may have an impact on survival chances. These features are derived from the available columns and are expected to provide valuable insights for the model."
+    "rationale": "The proposed features aim to capture additional insights from the data while adhering to the constraints. Family size is a derived feature that combines SibSp and Parch, potentially revealing group dynamics affecting survival. Log transformation of Fare addresses its skewed distribution and strengthens its correlation with survival. The missing flag for Age helps identify patterns in missing data, which could be significant given the weak correlation between Age and survival."
   },
   "enforced_spec": {
     "spec": [
       {
+        "op": "sum_cols",
+        "name": "family_size",
+        "type": "numeric",
+        "why": "Family size may influence survival chances, as larger families could have more resources or support.",
+        "columns": [
+          "SibSp",
+          "Parch"
+        ]
+      },
+      {
         "op": "log1p",
         "name": "log_fare",
         "type": "numeric",
-        "why": "log transformation can help reduce skewness and improve the relationship between Fare and survival",
+        "why": "Log transformation can help normalize the Fare distribution and capture its moderate positive correlation with survival.",
         "column": "Fare"
       },
       {
         "op": "missing_flag",
-        "name": "cabin_missing",
+        "name": "age_missing",
         "type": "numeric",
-        "why": "missing cabin information might indicate lower socioeconomic status, which could be related to survival",
-        "column": "Cabin"
-      },
-      {
-        "op": "title_from_text",
-        "name": "title",
-        "type": "categorical",
-        "why": "titles may encode social status or gender, which could be correlated with survival",
-        "column": "Name"
+        "why": "Missing age values might indicate a specific demographic or group with distinct survival characteristics.",
+        "column": "Age"
       }
     ],
     "num": [
+      "Pclass",
       "Age",
+      "SibSp",
+      "Parch",
       "Fare",
+      "family_size",
       "log_fare",
-      "cabin_missing"
+      "age_missing"
     ],
     "cat": [
-      "Pclass",
       "Sex",
-      "SibSp",
-      "Parch",
-      "Embarked",
-      "title"
+      "Embarked"
     ],
     "keep": [
-      "Age",
-      "Fare",
-      "log_fare",
-      "cabin_missing",
       "Pclass",
-      "Sex",
+      "Age",
       "SibSp",
       "Parch",
-      "Embarked",
-      "title"
+      "Fare",
+      "family_size",
+      "log_fare",
+      "age_missing",
+      "Sex",
+      "Embarked"
     ],
-    "rationale": "The proposed features aim to capture additional information from existing columns, such as family size, socioeconomic status, and social status, which may have an impact on survival chances. These features are derived from the available columns and are expected to provide valuable insights for the model."
+    "rationale": "The proposed features aim to capture additional insights from the data while adhering to the constraints. Family size is a derived feature that combines SibSp and Parch, potentially revealing group dynamics affecting survival. Log transformation of Fare addresses its skewed distribution and strengthens its correlation with survival. The missing flag for Age helps identify patterns in missing data, which could be significant given the weak correlation between Age and survival."
   }
 }

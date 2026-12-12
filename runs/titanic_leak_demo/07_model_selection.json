@@ -7,12 +7,12 @@
       "random_forest",
       "hist_gradient_boosting"
     ],
-    "rationale": "Always include both dummies and logistic regression as baselines. Given the moderate dataset size (n_train = 712), add random forest and hist gradient boosting as stronger candidates suited to the data size. SVC is skipped due to the dataset size being larger than 15,000."
+    "rationale": "Always include both dummies and logistic regression as baselines. Given the moderate dataset size (n_train = 712) and the presence of both numeric and categorical features, Random Forest and HistGradientBoosting are added as stronger candidates. These models can handle mixed data types and capture complex interactions, which may be beneficial for improving performance beyond logistic regression."
   },
   "selection_output": {
     "selected": "hist_gradient_boosting",
     "runner_up": "random_forest",
-    "rationale": "The 'hist_gradient_boosting' model achieved the highest mean ROC AUC of 0.8855 \u00b1 0.0204, outperforming all other models. The 'random_forest' model had the next best ROC AUC of 0.8793 \u00b1 0.0246, but it was not within one standard deviation of the top performer. Therefore, the simplicity rule did not apply, and 'hist_gradient_boosting' was selected as the best model. Additionally, all candidate models significantly outperformed the 'dummy_stratified' baseline, indicating that the problem is learnable with these features."
+    "rationale": "HistGradientBoostingClassifier achieved the highest mean ROC AUC of 0.8748 \u00b1 0.0196, outperforming RandomForestClassifier (0.8736 \u00b1 0.0224) by a small margin. Since the difference is within one standard deviation, the simplicity rule is applied, but HistGradientBoostingClassifier is still selected due to its slightly better performance and comparable complexity."
   },
   "selected": "hist_gradient_boosting"
 }

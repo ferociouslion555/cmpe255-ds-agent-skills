@@ -2,7 +2,7 @@
   {
     "t": 0.0,
     "stage": "setup",
-    "msg": "DEMO: injected leak_score = 0.8*y + noise"
+    "msg": "DEMO: injected aux_score = 0.8*y + noise"
   },
   {
     "t": 0.0,
@@ -17,75 +17,75 @@
   {
     "t": 0.0,
     "stage": "profiler",
-    "msg": "keep numeric ['Pclass', 'Age', 'SibSp', 'Parch', 'Fare', 'leak_score'], categorical ['Sex', 'Embarked']"
+    "msg": "keep numeric ['Pclass', 'Age', 'SibSp', 'Parch', 'Fare', 'aux_score'], categorical ['Sex', 'Embarked']"
   },
   {
-    "t": 0.3,
+    "t": 0.2,
     "stage": "eda",
-    "msg": "5 findings; leakage suspects ['leak_score']"
+    "msg": "5 findings; leakage suspects ['aux_score']"
   },
   {
-    "t": 0.3,
+    "t": 0.2,
     "stage": "feature_engineer",
     "msg": "features ['title', 'family_size', 'cabin_missing']"
   },
   {
-    "t": 0.3,
+    "t": 0.2,
     "stage": "modeler",
     "msg": "candidates ['dummy_most_frequent', 'dummy_stratified', 'logistic_regression', 'random_forest', 'hist_gradient_boosting', 'svc_rbf']; running nested CV ..."
   },
   {
-    "t": 22.2,
+    "t": 18.4,
     "stage": "modeler",
     "msg": "selected logistic_regression"
   },
   {
-    "t": 22.8,
+    "t": 19.0,
     "stage": "critic",
     "msg": "round 0: verdict = FIX-FIRST; hard failures ['identifier_scan', 'single_feature_auc']"
   },
   {
-    "t": 22.8,
+    "t": 19.0,
     "stage": "orchestrator",
-    "msg": "revision 1: blocking ['leak_score'] and re-running stages 2-6"
+    "msg": "revision 1: blocking ['aux_score'] and re-running stages 2-6"
   },
   {
-    "t": 22.8,
+    "t": 19.0,
     "stage": "guard",
-    "msg": "leak_score is excluded/blocked -> drop"
+    "msg": "aux_score is excluded/blocked -> drop"
   },
   {
-    "t": 22.8,
+    "t": 19.0,
     "stage": "profiler",
     "msg": "keep numeric ['Pclass', 'Age', 'SibSp', 'Parch', 'Fare'], categorical ['Sex', 'Embarked']"
   },
   {
-    "t": 22.8,
+    "t": 19.0,
     "stage": "feature_engineer",
     "msg": "features ['title', 'family_size', 'cabin_missing']"
   },
   {
-    "t": 22.8,
+    "t": 19.0,
     "stage": "modeler",
     "msg": "candidates ['dummy_most_frequent', 'dummy_stratified', 'logistic_regression', 'random_forest', 'hist_gradient_boosting', 'svc_rbf']; running nested CV ..."
   },
   {
-    "t": 46.8,
+    "t": 39.0,
     "stage": "modeler",
     "msg": "selected logistic_regression"
   },
   {
-    "t": 47.6,
+    "t": 39.6,
     "stage": "critic",
     "msg": "round 1: verdict = GO; hard failures []"
   },
   {
-    "t": 47.6,
+    "t": 39.6,
     "stage": "vault",
     "msg": "test split released (1st and only access)"
   },
   {
-    "t": 47.7,
+    "t": 39.7,
     "stage": "holdout",
     "msg": "logistic_regression: roc_auc = 0.8714"
   }

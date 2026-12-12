@@ -1,6 +1,6 @@
 # Run report: titanic (leak-injection demo)
 
-Backend: `offline-rules` / `rules-v1` · LLM calls: 13 · seed 42 · scikit-learn 1.9.1 · runtime 47.7 s
+Backend: `offline-rules` / `rules-v1` · LLM calls: 13 · seed 42 · scikit-learn 1.9.1 · runtime 39.7 s
 
 ## Summary
 
@@ -31,11 +31,11 @@ The selected logistic_regression reached hold-out roc_auc 0.871.
 | Fare | numeric |
 | Cabin | drop |
 | Embarked | categorical |
-| leak_score | drop |
+| aux_score | drop |
 
 ## EDA findings (training split only)
 
-- leak_score correlates with the target (r=+0.97) — *point-biserial r on train*
+- aux_score correlates with the target (r=+0.97) — *point-biserial r on train*
 - Pclass correlates with the target (r=-0.35) — *point-biserial r on train*
 - Fare correlates with the target (r=+0.28) — *point-biserial r on train*
 - positive rate varies across Sex levels (spread 0.56) — *target rate by level*
@@ -103,7 +103,7 @@ CV estimate 0.872 ± 0.018; hold-out 0.871.
 
 ## Key drivers
 
-- leak_score correlates with the target (r=+0.97)
+- aux_score correlates with the target (r=+0.97)
 - Pclass correlates with the target (r=-0.35)
 - Fare correlates with the target (r=+0.28)
 
@@ -121,22 +121,22 @@ CV estimate 0.872 ± 0.018; hold-out 0.871.
 ## Orchestrator log
 
 ```
-[   0.0s] setup             DEMO: injected leak_score = 0.8*y + noise
+[   0.0s] setup             DEMO: injected aux_score = 0.8*y + noise
 [   0.0s] split             stratified 80/20 split, seed 42: train 712, test 179 (locked)
 [   0.0s] planner           primary metric = roc_auc; excluded ['PassengerId', 'Name', 'Ticket']
-[   0.0s] profiler          keep numeric ['Pclass', 'Age', 'SibSp', 'Parch', 'Fare', 'leak_score'], categorical ['Sex', 'Embarked']
-[   0.3s] eda               5 findings; leakage suspects ['leak_score']
-[   0.3s] feature_engineer  features ['title', 'family_size', 'cabin_missing']
-[   0.3s] modeler           candidates ['dummy_most_frequent', 'dummy_stratified', 'logistic_regression', 'random_forest', 'hist_gradient_boosting', 'svc_rbf']; running nested CV ...
-[  22.2s] modeler           selected logistic_regression
-[  22.8s] critic            round 0: verdict = FIX-FIRST; hard failures ['identifier_scan', 'single_feature_auc']
-[  22.8s] orchestrator      revision 1: blocking ['leak_score'] and re-running stages 2-6
-[  22.8s] guard             leak_score is excluded/blocked -> drop
-[  22.8s] profiler          keep numeric ['Pclass', 'Age', 'SibSp', 'Parch', 'Fare'], categorical ['Sex', 'Embarked']
-[  22.8s] feature_engineer  features ['title', 'family_size', 'cabin_missing']
-[  22.8s] modeler           candidates ['dummy_most_frequent', 'dummy_stratified', 'logistic_regression', 'random_forest', 'hist_gradient_boosting', 'svc_rbf']; running nested CV ...
-[  46.8s] modeler           selected logistic_regression
-[  47.6s] critic            round 1: verdict = GO; hard failures []
-[  47.6s] vault             test split released (1st and only access)
-[  47.7s] holdout           logistic_regression: roc_auc = 0.8714
+[   0.0s] profiler          keep numeric ['Pclass', 'Age', 'SibSp', 'Parch', 'Fare', 'aux_score'], categorical ['Sex', 'Embarked']
+[   0.2s] eda               5 findings; leakage suspects ['aux_score']
+[   0.2s] feature_engineer  features ['title', 'family_size', 'cabin_missing']
+[   0.2s] modeler           candidates ['dummy_most_frequent', 'dummy_stratified', 'logistic_regression', 'random_forest', 'hist_gradient_boosting', 'svc_rbf']; running nested CV ...
+[  18.4s] modeler           selected logistic_regression
+[  19.0s] critic            round 0: verdict = FIX-FIRST; hard failures ['identifier_scan', 'single_feature_auc']
+[  19.0s] orchestrator      revision 1: blocking ['aux_score'] and re-running stages 2-6
+[  19.0s] guard             aux_score is excluded/blocked -> drop
+[  19.0s] profiler          keep numeric ['Pclass', 'Age', 'SibSp', 'Parch', 'Fare'], categorical ['Sex', 'Embarked']
+[  19.0s] feature_engineer  features ['title', 'family_size', 'cabin_missing']
+[  19.0s] modeler           candidates ['dummy_most_frequent', 'dummy_stratified', 'logistic_regression', 'random_forest', 'hist_gradient_boosting', 'svc_rbf']; running nested CV ...
+[  39.0s] modeler           selected logistic_regression
+[  39.6s] critic            round 1: verdict = GO; hard failures []
+[  39.6s] vault             test split released (1st and only access)
+[  39.7s] holdout           logistic_regression: roc_auc = 0.8714
 ```

@@ -2,7 +2,7 @@
   {
     "t": 0.0,
     "stage": "setup",
-    "msg": "DEMO: injected leak_score = 0.8*y + noise"
+    "msg": "DEMO: injected aux_score = 0.8*y + noise"
   },
   {
     "t": 0.1,
@@ -10,53 +10,48 @@
     "msg": "stratified 80/20 split, seed 42: train 712, test 179 (locked)"
   },
   {
-    "t": 5.7,
+    "t": 6.2,
     "stage": "planner",
-    "msg": "primary metric = roc_auc; excluded ['PassengerId', 'Name', 'Ticket', 'leak_score']"
+    "msg": "primary metric = roc_auc; excluded ['PassengerId', 'Name', 'Ticket', 'aux_score']"
   },
   {
-    "t": 10.8,
+    "t": 11.1,
     "stage": "profiler",
-    "msg": "keep numeric ['Age', 'Fare'], categorical ['Pclass', 'Sex', 'SibSp', 'Parch', 'Embarked']"
+    "msg": "keep numeric ['Pclass', 'Age', 'SibSp', 'Parch', 'Fare'], categorical ['Sex', 'Embarked']"
   },
   {
-    "t": 18.6,
+    "t": 17.1,
     "stage": "eda",
-    "msg": "6 findings; leakage suspects ['Embarked']"
+    "msg": "5 findings; leakage suspects ['Embarked']"
   },
   {
-    "t": 23.6,
-    "stage": "guard",
-    "msg": "rejected feature {'op': 'sum_cols', 'columns': ['SibSp', 'Parch'], 'name': 'family_size', 'type': 'numeric', 'why': 'family size may influence survival chances, as larger families could have different evacuation strategies or priorities'} (numeric op on categorical column)"
-  },
-  {
-    "t": 23.6,
+    "t": 22.0,
     "stage": "feature_engineer",
-    "msg": "features ['log_fare', 'cabin_missing', 'title']"
+    "msg": "features ['family_size', 'log_fare', 'age_missing']"
   },
   {
-    "t": 25.5,
+    "t": 24.1,
     "stage": "modeler",
     "msg": "candidates ['dummy_most_frequent', 'dummy_stratified', 'logistic_regression', 'random_forest', 'hist_gradient_boosting']; running nested CV ..."
   },
   {
-    "t": 46.5,
+    "t": 45.8,
     "stage": "modeler",
     "msg": "selected hist_gradient_boosting"
   },
   {
-    "t": 49.1,
+    "t": 48.5,
     "stage": "critic",
     "msg": "round 0: verdict = GO; hard failures []"
   },
   {
-    "t": 49.1,
+    "t": 48.5,
     "stage": "vault",
     "msg": "test split released (1st and only access)"
   },
   {
-    "t": 49.4,
+    "t": 48.8,
     "stage": "holdout",
-    "msg": "hist_gradient_boosting: roc_auc = 0.8374"
+    "msg": "hist_gradient_boosting: roc_auc = 0.8244"
   }
 ]

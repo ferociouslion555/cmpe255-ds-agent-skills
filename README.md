@@ -76,25 +76,38 @@ CV numbers are nested 5-fold estimates on the training split.
 | Titanic | 712 / 179 | ROC-AUC | logistic regression | 0.872 ± 0.018 | 0.871 | 0.828 | 0.788 | 0.485 |
 | Adult | 39,073 / 9,769 | ROC-AUC | hist. gradient boosting | 0.927 | 0.930 | 0.806 | 0.722 | 0.501 |
 
-**Table 2.** Cohere runs (`runs/titanic/`, `runs/adult/`): _fill in from each `report.md` after running._
+**Table 2.** Cohere runs (`command-a-03-2025`; `runs/titanic/`, `runs/adult/`).
 
-| Dataset | Selected model | CV ROC-AUC | Hold-out ROC-AUC | Critic rounds | LLM calls |
-|---|---|---|---|---|---|
-| Titanic | | | | | |
-| Adult | | | | | |
+| Dataset | Primary metric (Planner) | Selected model | CV primary | Hold-out primary | CV ROC-AUC | Hold-out ROC-AUC | Hold-out bal. acc. | Dummy ROC-AUC | Critic | LLM calls |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Titanic | ROC-AUC | hist. gradient boosting | 0.886 ± 0.021 | 0.834 | 0.886 ± 0.021 | 0.834 | 0.799 | 0.485 | GO (round 0) | 8 |
+| Adult | average precision | hist. gradient boosting | 0.818 ± 0.003 | 0.825 | 0.924 ± 0.001 | 0.927 | 0.792 | 0.501 | GO (round 0) | 8 |
 
-On Titanic the Modeler chose logistic regression over gradient boosting (CV ROC-AUC 0.885)
-because the two scores were within one standard deviation, and the modeling skill prefers the
-simpler model in that case.
+The two backends make different choices from the same skills. On Titanic the offline backend
+applied the one-standard-deviation simplicity rule and kept logistic regression. The Cohere
+Modeler selected gradient boosting even though its CV ROC-AUC (0.886 ± 0.021) is within one
+standard deviation of logistic regression (0.875 ± 0.019); its written rationale misstates the
+rule. The hold-out result favours the simpler model: gradient boosting scored 0.834 and logistic
+regression 0.868 on the same test split. The hold-out ROC-AUC of the selected model is 0.05 below
+its CV estimate, and the report states this gap rather than hiding it.
+
+On Adult (24% positive class) the Cohere Planner chose average precision as the primary metric,
+following the planning skill's guidance for imbalanced targets. The hold-out scores match the CV
+estimates closely (average precision 0.825 vs 0.818 ± 0.003).
 
 ### Leak-injection demonstration
 
-`--inject-leak` adds `leak_score = 0.8·y + noise` to the data. In round 0 every model reaches a
-CV ROC-AUC of about 1.00, which looks like an excellent result. The critic's
-`single_feature_auc` probe flags `leak_score` (AUC 1.00 on its own), the verdict is
-`fix-first`, the orchestrator blocks the column, and stages 2–6 run again. Round 1 passes
-every probe, and only then is the test split opened. The full trace is in
-[`runs/offline/titanic_leak_demo/report.md`](runs/offline/titanic_leak_demo/report.md).
+`--inject-leak` adds a column `aux_score = 0.8·y + noise`, a noisy copy of the label.
+With the offline backend, every model reaches a CV ROC-AUC of about 1.00 in round 0. The
+critic's `single_feature_auc` probe flags the column (AUC 1.00 on its own), the verdict is
+`fix-first`, the orchestrator blocks the column, and stages 2–6 run again. Round 1 passes every
+probe, and only then is the test split opened
+([`runs/offline/titanic_leak_demo/report.md`](runs/offline/titanic_leak_demo/report.md)).
+
+In an earlier Cohere run the injected column was named `leak_score`, and the Planner excluded it
+from its name alone before any modeling. That is a sensible decision, but it meant the statistical
+probes were never exercised. The column now has a neutral name, so the leak must be detected from
+the data. The Cohere trace is in [`runs/titanic_leak_demo/report.md`](runs/titanic_leak_demo/report.md).
 
 ## 4. Repository layout
 
@@ -126,7 +139,7 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env          # then paste your Cohere trial key into .env
-pytest -q                     # safeguard tests (offline, about 1 minute)
+python -m pytest -q           # safeguard tests (offline, about 1 minute)
 python run_pipeline.py --dataset titanic
 python run_pipeline.py --dataset adult                  # about 4–8 minutes (nested CV on 39k rows)
 python run_pipeline.py --dataset titanic --inject-leak  # critic demo
@@ -145,3 +158,6 @@ per-minute limit.
   weak features could pass the single-feature test. The shuffled-label test only partly covers this case.
 - Both datasets include sensitive attributes (sex, race). No fairness audit is performed.
 - The default 0.5 decision threshold is used; threshold tuning would need its own validation split.
+- LLM agents can misapply a written rule. The Cohere Modeler misapplied the simplicity rule on
+  Titanic (Section 3). Rules that matter for validity are enforced in code; the selection rule is
+  currently advisory and could be moved into the orchestrator's guards.

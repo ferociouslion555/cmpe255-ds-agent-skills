@@ -39,11 +39,16 @@ def load(name: str) -> tuple[pd.DataFrame, pd.Series]:
     return df, y.rename("target")
 
 
+# Neutral name on purpose: the leak must be caught by the critic's statistical probes,
+# not by an agent recognising the word "leak" in the column name.
+LEAK_COL = "aux_score"
+
+
 def inject_leak(X: pd.DataFrame, y: pd.Series, seed: int = SEED) -> pd.DataFrame:
     """Demo only: add a column that is a noisy copy of the label (a classic target proxy)."""
     rng = np.random.default_rng(seed)
     X = X.copy()
-    X["leak_score"] = y.values * 0.8 + rng.normal(0, 0.1, len(y))
+    X[LEAK_COL] = y.values * 0.8 + rng.normal(0, 0.1, len(y))
     return X
 
 

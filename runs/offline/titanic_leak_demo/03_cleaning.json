@@ -12,7 +12,7 @@
       "Fare": "numeric",
       "Cabin": "drop",
       "Embarked": "categorical",
-      "leak_score": "numeric"
+      "aux_score": "numeric"
     },
     "issues": [
       "Cabin is 78% missing"
@@ -34,6 +34,6 @@
     "Fare": "numeric",
     "Cabin": "drop",
     "Embarked": "categorical",
-    "leak_score": "drop"
+    "aux_score": "drop"
   }
 }

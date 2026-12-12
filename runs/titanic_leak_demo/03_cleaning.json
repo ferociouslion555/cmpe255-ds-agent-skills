@@ -2,40 +2,40 @@
   "agent_output": {
     "column_actions": {
       "PassengerId": "drop",
-      "Pclass": "categorical",
+      "Pclass": "numeric",
       "Name": "drop",
       "Sex": "categorical",
       "Age": "numeric",
-      "SibSp": "categorical",
-      "Parch": "categorical",
+      "SibSp": "numeric",
+      "Parch": "numeric",
       "Ticket": "drop",
       "Fare": "numeric",
       "Cabin": "drop",
       "Embarked": "categorical",
-      "leak_score": "drop"
+      "aux_score": "drop"
     },
     "issues": [
       "Cabin is 77.53% missing; missingness may carry signal",
-      "Age has 19.24% missing values, which will be imputed with median inside the pipeline"
+      "Age has 19.24% missing values, which may impact feature engineering"
     ],
     "requests_for_feature_engineer": [
       "missing_flag on Cabin",
-      "title_from_text on Name"
+      "missing_flag on Age"
     ],
-    "rationale": "Columns with unique_ratio > 0.9 (PassengerId, Name, Ticket, leak_score) are dropped as they are likely identifiers or carry no predictive information. Cabin is dropped due to high missingness (77.53%), but a missing flag is requested as missingness may be informative. Age is kept as numeric despite missingness, which will be handled with median imputation inside the pipeline. Other columns are treated based on their data types and missingness levels, with categorical columns one-hot encoded and numeric columns standardized after median imputation."
+    "rationale": "Columns with unique_ratio > 0.9 (PassengerId, Name, Ticket, aux_score) are dropped as they are likely identifiers or free text. Cabin is dropped due to high missingness (77.53%), but a missing_flag is requested as missingness may be informative. Age is kept as numeric despite 19.24% missingness, with median imputation inside the pipeline. Sex and Embarked are treated as categorical. Pclass, SibSp, Parch, and Fare are numeric. A missing_flag for Age is also requested to capture potential signal in missingness."
   },
   "enforced_actions": {
     "PassengerId": "drop",
-    "Pclass": "categorical",
+    "Pclass": "numeric",
     "Name": "drop",
     "Sex": "categorical",
     "Age": "numeric",
-    "SibSp": "categorical",
-    "Parch": "categorical",
+    "SibSp": "numeric",
+    "Parch": "numeric",
     "Ticket": "drop",
     "Fare": "numeric",
     "Cabin": "drop",
     "Embarked": "categorical",
-    "leak_score": "drop"
+    "aux_score": "drop"
   }
 }

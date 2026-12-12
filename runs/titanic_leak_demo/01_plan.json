@@ -29,14 +29,14 @@
       "reason": "ticket number, likely an identifier"
     },
     {
-      "column": "leak_score",
-      "reason": "column name suggests data leakage"
+      "column": "aux_score",
+      "reason": "column name suggests it is recorded after the outcome"
     }
   ],
   "risks": [
-    "data leakage from 'leak_score'",
-    "high cardinality in 'Name' and 'Ticket'",
-    "missing values in 'Age' and 'Cabin'"
+    "class imbalance may affect model performance",
+    "missing values in columns like Age and Cabin could impact feature engineering",
+    "categorical variables like Sex and Embarked require careful encoding"
   ],
-  "rationale": "The minority class share is 0.383, which is below 0.5, so 'roc_auc' is chosen as the primary metric to focus on ranking. 'leak_score' is excluded due to potential data leakage. Identifiers like 'PassengerId', 'Name', and 'Ticket' are also excluded as they do not contribute to predictive power."
+  "rationale": "Given the minority class share of 0.383, roc_auc is chosen as the primary metric to focus on ranking performance without relying on thresholds. Excluded columns are identified as potential identifiers or post-outcome recordings. Risks include class imbalance and handling of missing or categorical data."
 }

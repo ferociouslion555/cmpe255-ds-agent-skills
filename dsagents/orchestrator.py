@@ -121,7 +121,7 @@ class Run:
         X, y = D.load(self.dataset)
         if self.inject:
             X = D.inject_leak(X, y)
-            self.log("setup", "DEMO: injected leak_score = 0.8*y + noise")
+            self.log("setup", f"DEMO: injected {D.LEAK_COL} = 0.8*y + noise")
         X_tr, y_tr, vault = D.split(X, y)
         self.log("split", f"stratified 80/20 split, seed {D.SEED}: train {len(y_tr)}, test {vault.n} (locked)")
 
