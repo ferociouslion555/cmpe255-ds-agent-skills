@@ -104,10 +104,19 @@ critic's `single_feature_auc` probe flags the column (AUC 1.00 on its own), the 
 probe, and only then is the test split opened
 ([`runs/offline/titanic_leak_demo/report.md`](runs/offline/titanic_leak_demo/report.md)).
 
-In an earlier Cohere run the injected column was named `leak_score`, and the Planner excluded it
-from its name alone before any modeling. That is a sensible decision, but it meant the statistical
-probes were never exercised. The column now has a neutral name, so the leak must be detected from
-the data. The Cohere trace is in [`runs/titanic_leak_demo/report.md`](runs/titanic_leak_demo/report.md).
+With the Cohere backend the leak never reached the critic. In a first run the column was named
+`leak_score`, and the Planner excluded it by name. After renaming it to `aux_score`, the Planner
+still excluded it as a column that "suggests it is recorded after the outcome", and the Profiler
+independently marked it for dropping because a continuous noisy column has a unique ratio close
+to 1.0 and looks like an identifier. The critic then audited the remaining features, every probe
+passed (highest single-feature AUC: `Sex`, 0.77), and the hold-out ROC-AUC was 0.824
+([`runs/titanic_leak_demo/report.md`](runs/titanic_leak_demo/report.md)).
+
+The two backends therefore show two layers of the same defence. The LLM agents removed the
+suspicious column early, and when a leak does reach modeling (offline run), the critic's
+statistical probes block it before the test split is opened. `tests/test_guards.py` covers the
+case where the critic itself is careless: a critic stub that always answers `go` still cannot
+release the test split while the leak is present.
 
 ## 4. Repository layout
 
@@ -125,7 +134,6 @@ run_pipeline.py            CLI entry point
 runs/<dataset>/            artifacts per run (see below)
 tests/test_guards.py       tests of the safeguards
 data/                      titanic.csv, adult.csv
-docs/video_script.md       outline for the explanation video
 ```
 
 Each run folder contains `01_plan.json … 09_holdout_metrics.json`, `figures/`,
@@ -161,3 +169,4 @@ per-minute limit.
 - LLM agents can misapply a written rule. The Cohere Modeler misapplied the simplicity rule on
   Titanic (Section 3). Rules that matter for validity are enforced in code; the selection rule is
   currently advisory and could be moved into the orchestrator's guards.
+
