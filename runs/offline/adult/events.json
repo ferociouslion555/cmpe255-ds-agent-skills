@@ -1,0 +1,52 @@
+[
+  {
+    "t": 0.2,
+    "stage": "split",
+    "msg": "stratified 80/20 split, seed 42: train 39073, test 9769 (locked)"
+  },
+  {
+    "t": 0.2,
+    "stage": "planner",
+    "msg": "primary metric = roc_auc; excluded []"
+  },
+  {
+    "t": 0.3,
+    "stage": "profiler",
+    "msg": "keep numeric ['age', 'fnlwgt', 'education-num', 'capital-gain', 'capital-loss', 'hours-per-week'], categorical ['workclass', 'education', 'marital-status', 'occupation', 'relationship', 'race', 'sex', 'native-country']"
+  },
+  {
+    "t": 0.7,
+    "stage": "eda",
+    "msg": "6 findings; leakage suspects []"
+  },
+  {
+    "t": 0.7,
+    "stage": "feature_engineer",
+    "msg": "features ['capital_net', 'log_capital_gain']"
+  },
+  {
+    "t": 0.7,
+    "stage": "modeler",
+    "msg": "candidates ['dummy_most_frequent', 'dummy_stratified', 'logistic_regression', 'random_forest', 'hist_gradient_boosting']; running nested CV ..."
+  },
+  {
+    "t": 203.0,
+    "stage": "modeler",
+    "msg": "selected hist_gradient_boosting"
+  },
+  {
+    "t": 234.5,
+    "stage": "critic",
+    "msg": "round 0: verdict = GO; hard failures []"
+  },
+  {
+    "t": 234.5,
+    "stage": "vault",
+    "msg": "test split released (1st and only access)"
+  },
+  {
+    "t": 239.8,
+    "stage": "holdout",
+    "msg": "hist_gradient_boosting: roc_auc = 0.9302"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "agent_output": {
+    "column_actions": {
+      "PassengerId": "drop",
+      "Pclass": "numeric",
+      "Name": "drop",
+      "Sex": "categorical",
+      "Age": "numeric",
+      "SibSp": "numeric",
+      "Parch": "numeric",
+      "Ticket": "drop",
+      "Fare": "numeric",
+      "Cabin": "drop",
+      "Embarked": "categorical",
+      "leak_score": "numeric"
+    },
+    "issues": [
+      "Cabin is 78% missing"
+    ],
+    "requests_for_feature_engineer": [
+      "missing_flag on Cabin"
+    ],
+    "rationale": "Applied the SKILL.md menu rules column by column."
+  },
+  "enforced_actions": {
+    "PassengerId": "drop",
+    "Pclass": "numeric",
+    "Name": "drop",
+    "Sex": "categorical",
+    "Age": "numeric",
+    "SibSp": "numeric",
+    "Parch": "numeric",
+    "Ticket": "drop",
+    "Fare": "numeric",
+    "Cabin": "drop",
+    "Embarked": "categorical",
+    "leak_score": "drop"
+  }
+}

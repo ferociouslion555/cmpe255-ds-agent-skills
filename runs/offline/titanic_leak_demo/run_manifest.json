@@ -1,0 +1,20 @@
+{
+  "dataset": "titanic",
+  "inject_leak": true,
+  "backend": "offline-rules",
+  "model": "rules-v1",
+  "llm_calls": 13,
+  "seed": 42,
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "revisions": 1,
+  "verdict": "go",
+  "selected": "logistic_regression",
+  "vault_access_log": [
+    {
+      "by": "orchestrator",
+      "verdict": "go"
+    }
+  ],
+  "runtime_s": 47.7
+}

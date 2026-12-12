@@ -1,0 +1,87 @@
+{
+  "agent_output": {
+    "features": [
+      {
+        "op": "title_from_text",
+        "column": "Name",
+        "name": "title",
+        "type": "categorical",
+        "why": "honorific encodes sex/age/status"
+      },
+      {
+        "op": "sum_cols",
+        "columns": [
+          "SibSp",
+          "Parch"
+        ],
+        "name": "family_size",
+        "type": "numeric",
+        "why": "travelling group size"
+      },
+      {
+        "op": "missing_flag",
+        "column": "Cabin",
+        "name": "cabin_missing",
+        "type": "numeric",
+        "why": "cabin recorded mostly for upper classes"
+      }
+    ],
+    "drop_after_engineering": [],
+    "rationale": "Small set of fold-safe features tied to EDA findings."
+  },
+  "enforced_spec": {
+    "spec": [
+      {
+        "op": "title_from_text",
+        "name": "title",
+        "type": "categorical",
+        "why": "honorific encodes sex/age/status",
+        "column": "Name"
+      },
+      {
+        "op": "sum_cols",
+        "name": "family_size",
+        "type": "numeric",
+        "why": "travelling group size",
+        "columns": [
+          "SibSp",
+          "Parch"
+        ]
+      },
+      {
+        "op": "missing_flag",
+        "name": "cabin_missing",
+        "type": "numeric",
+        "why": "cabin recorded mostly for upper classes",
+        "column": "Cabin"
+      }
+    ],
+    "num": [
+      "Pclass",
+      "Age",
+      "SibSp",
+      "Parch",
+      "Fare",
+      "family_size",
+      "cabin_missing"
+    ],
+    "cat": [
+      "Sex",
+      "Embarked",
+      "title"
+    ],
+    "keep": [
+      "Pclass",
+      "Age",
+      "SibSp",
+      "Parch",
+      "Fare",
+      "family_size",
+      "cabin_missing",
+      "Sex",
+      "Embarked",
+      "title"
+    ],
+    "rationale": "Small set of fold-safe features tied to EDA findings."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "selected_model": "hist_gradient_boosting",
+  "best_params": {
+    "model__learning_rate": 0.1,
+    "model__max_depth": 3
+  },
+  "threshold": 0.5,
+  "metrics": {
+    "selected": {
+      "accuracy": 0.7989,
+      "balanced_accuracy": 0.7715,
+      "f1": 0.7143,
+      "roc_auc": 0.8374,
+      "average_precision": 0.8128,
+      "brier": 0.1494,
+      "confusion_matrix": [
+        [
+          98,
+          12
+        ],
+        [
+          24,
+          45
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "accuracy": 0.8101,
+      "balanced_accuracy": 0.7941,
+      "f1": 0.7463,
+      "roc_auc": 0.8547,
+      "average_precision": 0.8107,
+      "brier": 0.1368
+    },
+    "dummy_stratified": {
+      "accuracy": 0.5196,
+      "balanced_accuracy": 0.4848,
+      "f1": 0.3485,
+      "roc_auc": 0.4848,
+      "average_precision": 0.3787,
+      "brier": 0.4804
+    }
+  }
+}

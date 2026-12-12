@@ -1,0 +1,146 @@
+{
+  "findings": [
+    {
+      "statement": "education-num correlates with the target (r=+0.34)",
+      "evidence": "point-biserial r on train",
+      "implication": "keep"
+    },
+    {
+      "statement": "hours-per-week correlates with the target (r=+0.23)",
+      "evidence": "point-biserial r on train",
+      "implication": "keep"
+    },
+    {
+      "statement": "age correlates with the target (r=+0.23)",
+      "evidence": "point-biserial r on train",
+      "implication": "keep"
+    },
+    {
+      "statement": "positive rate varies across workclass levels (spread 0.45)",
+      "evidence": "target rate by level",
+      "implication": "keep"
+    },
+    {
+      "statement": "positive rate varies across education levels (spread 0.50)",
+      "evidence": "target rate by level",
+      "implication": "keep"
+    },
+    {
+      "statement": "positive rate varies across marital-status levels (spread 0.40)",
+      "evidence": "target rate by level",
+      "implication": "keep"
+    }
+  ],
+  "leakage_suspects": [],
+  "feature_ideas": [],
+  "stats": {
+    "target_rate_by_category": {
+      "workclass": {
+        "Private": 0.217,
+        "Self-emp-not-inc": 0.279,
+        "Local-gov": 0.303,
+        "missing": 0.094,
+        "State-gov": 0.271,
+        "Self-emp-inc": 0.548,
+        "Federal-gov": 0.391,
+        "Without-pay": 0.105
+      },
+      "education": {
+        "HS-grad": 0.158,
+        "Some-college": 0.192,
+        "Bachelors": 0.414,
+        "Masters": 0.55,
+        "Assoc-voc": 0.247,
+        "11th": 0.05,
+        "Assoc-acdm": 0.26,
+        "10th": 0.058
+      },
+      "marital-status": {
+        "Married-civ-spouse": 0.445,
+        "Never-married": 0.046,
+        "Divorced": 0.103,
+        "Separated": 0.06,
+        "Widowed": 0.086,
+        "Married-spouse-absent": 0.086,
+        "Married-AF-spouse": 0.393
+      },
+      "occupation": {
+        "Prof-specialty": 0.456,
+        "Exec-managerial": 0.473,
+        "Craft-repair": 0.226,
+        "Adm-clerical": 0.137,
+        "Sales": 0.272,
+        "Other-service": 0.041,
+        "Machine-op-inspct": 0.117,
+        "missing": 0.094
+      },
+      "relationship": {
+        "Husband": 0.447,
+        "Not-in-family": 0.102,
+        "Own-child": 0.015,
+        "Unmarried": 0.06,
+        "Wife": 0.472,
+        "Other-relative": 0.033
+      },
+      "race": {
+        "White": 0.254,
+        "Black": 0.119,
+        "Asian-Pac-Islander": 0.272,
+        "Amer-Indian-Eskimo": 0.126,
+        "Other": 0.116
+      },
+      "sex": {
+        "Male": 0.304,
+        "Female": 0.109
+      },
+      "native-country": {
+        "United-States": 0.244,
+        "Mexico": 0.053,
+        "missing": 0.257,
+        "Philippines": 0.312,
+        "Germany": 0.289,
+        "Puerto-Rico": 0.112,
+        "Canada": 0.338,
+        "El-Salvador": 0.056
+      }
+    },
+    "numeric_by_class": {
+      "age": {
+        "mean_neg": 36.884,
+        "mean_pos": 44.239
+      },
+      "fnlwgt": {
+        "mean_neg": 190320.842,
+        "mean_pos": 188947.486
+      },
+      "education-num": {
+        "mean_neg": 9.586,
+        "mean_pos": 11.609
+      },
+      "capital-gain": {
+        "mean_neg": 144.177,
+        "mean_pos": 3879.969
+      },
+      "capital-loss": {
+        "mean_neg": 54.0,
+        "mean_pos": 191.115
+      },
+      "hours-per-week": {
+        "mean_neg": 38.873,
+        "mean_pos": 45.575
+      }
+    },
+    "point_biserial": {
+      "age": 0.229,
+      "fnlwgt": -0.006,
+      "education-num": 0.335,
+      "capital-gain": 0.221,
+      "capital-loss": 0.146,
+      "hours-per-week": 0.231
+    },
+    "plots": [
+      "target_rate_by_category.png",
+      "numeric_by_class.png"
+    ]
+  }
+}

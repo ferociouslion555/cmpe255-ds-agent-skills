@@ -1,0 +1,23 @@
+{
+  "problem_type": "binary_classification",
+  "primary_metric": "roc_auc",
+  "secondary_metrics": [
+    "accuracy",
+    "balanced_accuracy",
+    "f1",
+    "roc_auc",
+    "average_precision",
+    "brier"
+  ],
+  "cv": {
+    "strategy": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true
+  },
+  "split_policy": "one-time stratified 80/20 split; test split locked until critic verdict = go",
+  "exclude_columns": [],
+  "risks": [
+    "minority class share 0.24"
+  ],
+  "rationale": "Threshold-free primary metric because classes are imbalanced."
+}

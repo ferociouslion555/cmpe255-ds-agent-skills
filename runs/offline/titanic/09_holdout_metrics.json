@@ -1,0 +1,35 @@
+{
+  "selected_model": "logistic_regression",
+  "best_params": {
+    "model__C": 1.0
+  },
+  "threshold": 0.5,
+  "metrics": {
+    "selected": {
+      "accuracy": 0.838,
+      "balanced_accuracy": 0.8277,
+      "f1": 0.7883,
+      "roc_auc": 0.8714,
+      "average_precision": 0.8282,
+      "brier": 0.1309,
+      "confusion_matrix": [
+        [
+          96,
+          14
+        ],
+        [
+          15,
+          54
+        ]
+      ]
+    },
+    "dummy_stratified": {
+      "accuracy": 0.5196,
+      "balanced_accuracy": 0.4848,
+      "f1": 0.3485,
+      "roc_auc": 0.4848,
+      "average_precision": 0.3787,
+      "brier": 0.4804
+    }
+  }
+}

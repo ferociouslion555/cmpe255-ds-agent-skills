@@ -1,0 +1,42 @@
+{
+  "problem_type": "binary_classification",
+  "primary_metric": "roc_auc",
+  "secondary_metrics": [
+    "accuracy",
+    "balanced_accuracy",
+    "f1",
+    "roc_auc",
+    "average_precision",
+    "brier"
+  ],
+  "cv": {
+    "strategy": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true
+  },
+  "split_policy": "one-time stratified 80/20 split; test split locked until critic verdict = go",
+  "exclude_columns": [
+    {
+      "column": "PassengerId",
+      "reason": "row identifier"
+    },
+    {
+      "column": "Name",
+      "reason": "free-text name used as key"
+    },
+    {
+      "column": "Ticket",
+      "reason": "ticket number, likely an identifier"
+    },
+    {
+      "column": "leak_score",
+      "reason": "column name suggests data leakage"
+    }
+  ],
+  "risks": [
+    "data leakage from 'leak_score'",
+    "high cardinality in 'Name' and 'Ticket'",
+    "missing values in 'Age' and 'Cabin'"
+  ],
+  "rationale": "The minority class share is 0.383, which is below 0.5, so 'roc_auc' is chosen as the primary metric to focus on ranking. 'leak_score' is excluded due to potential data leakage. Identifiers like 'PassengerId', 'Name', and 'Ticket' are also excluded as they do not contribute to predictive power."
+}

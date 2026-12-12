@@ -1,0 +1,96 @@
+{
+  "findings": [
+    {
+      "statement": "Passenger class (Pclass) is strongly associated with survival, with first-class passengers having a survival rate of 0.649 compared to 0.243 for third-class passengers.",
+      "evidence": "target_rate_by_category.Pclass",
+      "implication": "Include Pclass as a key feature in the model."
+    },
+    {
+      "statement": "Sex is strongly associated with survival, with females having a survival rate of 0.743 compared to 0.185 for males.",
+      "evidence": "target_rate_by_category.Sex",
+      "implication": "Include Sex as a key feature in the model."
+    },
+    {
+      "statement": "The number of siblings/spouses aboard (SibSp) shows a varying survival rate, with 0 siblings/spouses having a rate of 0.344 and 1 having 0.537, while higher counts (e.g., 8) have a rate of 0.0.",
+      "evidence": "target_rate_by_category.SibSp",
+      "implication": "Explore interactions or transformations of SibSp in the model."
+    },
+    {
+      "statement": "The number of parents/children aboard (Parch) shows a varying survival rate, with 0 parents/children having a rate of 0.341 and 1 having 0.543, while higher counts (e.g., 6) have a rate of 0.0.",
+      "evidence": "target_rate_by_category.Parch",
+      "implication": "Explore interactions or transformations of Parch in the model."
+    },
+    {
+      "statement": "Embarked port shows differences in survival rates, with Southampton (S) at 0.328, Cherbourg (C) at 0.561, and Queenstown (Q) at 0.436. The 'missing' category has a survival rate of 1.0, which is a leakage suspect.",
+      "evidence": "target_rate_by_category.Embarked",
+      "implication": "Investigate the 'missing' category in Embarked for potential data leakage."
+    },
+    {
+      "statement": "Fare has a moderate positive correlation with survival (0.275) and a higher mean for survivors (48.598) compared to non-survivors (21.386).",
+      "evidence": "numeric_by_class.Fare, point_biserial.Fare",
+      "implication": "Include Fare as a feature in the model."
+    }
+  ],
+  "leakage_suspects": [
+    "Embarked"
+  ],
+  "feature_ideas": [
+    "family_size from SibSp + Parch",
+    "log_transform Fare"
+  ],
+  "stats": {
+    "target_rate_by_category": {
+      "Pclass": {
+        "3": 0.243,
+        "1": 0.649,
+        "2": 0.447
+      },
+      "Sex": {
+        "male": 0.185,
+        "female": 0.743
+      },
+      "SibSp": {
+        "0": 0.344,
+        "1": 0.537,
+        "2": 0.524,
+        "4": 0.2,
+        "3": 0.1,
+        "8": 0.0,
+        "5": 0.0
+      },
+      "Parch": {
+        "0": 0.341,
+        "1": 0.543,
+        "2": 0.541,
+        "3": 0.6,
+        "5": 0.2,
+        "4": 0.0,
+        "6": 0.0
+      },
+      "Embarked": {
+        "S": 0.328,
+        "C": 0.561,
+        "Q": 0.436,
+        "missing": 1.0
+      }
+    },
+    "numeric_by_class": {
+      "Age": {
+        "mean_neg": 30.814,
+        "mean_pos": 28.33
+      },
+      "Fare": {
+        "mean_neg": 21.386,
+        "mean_pos": 48.598
+      }
+    },
+    "point_biserial": {
+      "Age": -0.073,
+      "Fare": 0.275
+    },
+    "plots": [
+      "target_rate_by_category.png",
+      "numeric_by_class.png"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "agent_output": {
+    "column_actions": {
+      "PassengerId": "drop",
+      "Pclass": "numeric",
+      "Name": "drop",
+      "Sex": "categorical",
+      "Age": "numeric",
+      "SibSp": "numeric",
+      "Parch": "numeric",
+      "Ticket": "drop",
+      "Fare": "numeric",
+      "Cabin": "drop",
+      "Embarked": "categorical"
+    },
+    "issues": [
+      "Cabin is 77.53% missing; missingness may carry signal",
+      "Age has 19.24% missing values, which will be median-imputed"
+    ],
+    "requests_for_feature_engineer": [
+      "missing_flag on Cabin",
+      "title_from_text on Name"
+    ],
+    "rationale": "Columns with unique_ratio > 0.9 (PassengerId, Name, Ticket) are dropped as they are likely identifiers or free text. Cabin is dropped due to high missingness (77.53%), but a missing flag is requested as missingness may be informative. Age, Pclass, SibSp, Parch, and Fare are treated as numeric with median imputation and standard scaling. Sex and Embarked are treated as categorical with most-frequent imputation and one-hot encoding."
+  },
+  "enforced_actions": {
+    "PassengerId": "drop",
+    "Pclass": "numeric",
+    "Name": "drop",
+    "Sex": "categorical",
+    "Age": "numeric",
+    "SibSp": "numeric",
+    "Parch": "numeric",
+    "Ticket": "drop",
+    "Fare": "numeric",
+    "Cabin": "drop",
+    "Embarked": "categorical"
+  }
+}

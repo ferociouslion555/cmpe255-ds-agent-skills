@@ -1,0 +1,138 @@
+{
+  "round": 0,
+  "selected": "hist_gradient_boosting",
+  "cv_results": [
+    {
+      "model": "dummy_most_frequent",
+      "accuracy_mean": 0.6166,
+      "accuracy_std": 0.0027,
+      "balanced_accuracy_mean": 0.5,
+      "balanced_accuracy_std": 0.0,
+      "f1_mean": 0.0,
+      "f1_std": 0.0,
+      "roc_auc_mean": 0.5,
+      "roc_auc_std": 0.0,
+      "average_precision_mean": 0.3834,
+      "average_precision_std": 0.0027,
+      "brier_mean": 0.3834,
+      "brier_std": 0.0027
+    },
+    {
+      "model": "dummy_stratified",
+      "accuracy_mean": 0.531,
+      "accuracy_std": 0.0389,
+      "balanced_accuracy_mean": 0.4977,
+      "balanced_accuracy_std": 0.0416,
+      "f1_mean": 0.3674,
+      "f1_std": 0.0539,
+      "roc_auc_mean": 0.4977,
+      "roc_auc_std": 0.0416,
+      "average_precision_mean": 0.3852,
+      "average_precision_std": 0.0221,
+      "brier_mean": 0.469,
+      "brier_std": 0.0389
+    },
+    {
+      "model": "logistic_regression",
+      "accuracy_mean": 0.8188,
+      "accuracy_std": 0.0299,
+      "balanced_accuracy_mean": 0.8061,
+      "balanced_accuracy_std": 0.028,
+      "f1_mean": 0.7613,
+      "f1_std": 0.0348,
+      "roc_auc_mean": 0.8753,
+      "roc_auc_std": 0.019,
+      "average_precision_mean": 0.8512,
+      "average_precision_std": 0.0258,
+      "brier_mean": 0.1318,
+      "brier_std": 0.0112
+    },
+    {
+      "model": "random_forest",
+      "accuracy_mean": 0.8245,
+      "accuracy_std": 0.02,
+      "balanced_accuracy_mean": 0.8064,
+      "balanced_accuracy_std": 0.0164,
+      "f1_mean": 0.7612,
+      "f1_std": 0.0207,
+      "roc_auc_mean": 0.8861,
+      "roc_auc_std": 0.0204,
+      "average_precision_mean": 0.8658,
+      "average_precision_std": 0.0273,
+      "brier_mean": 0.1232,
+      "brier_std": 0.0109
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "accuracy_mean": 0.8245,
+      "accuracy_std": 0.0261,
+      "balanced_accuracy_mean": 0.8086,
+      "balanced_accuracy_std": 0.0197,
+      "f1_mean": 0.7647,
+      "f1_std": 0.0249,
+      "roc_auc_mean": 0.8864,
+      "roc_auc_std": 0.0213,
+      "average_precision_mean": 0.8665,
+      "average_precision_std": 0.0222,
+      "brier_mean": 0.1222,
+      "brier_std": 0.0137
+    }
+  ],
+  "probes": {
+    "test_vault_untouched": {
+      "hard": true,
+      "passed": true,
+      "detail": "access log length 0"
+    },
+    "pipeline_integrity": {
+      "hard": true,
+      "passed": true,
+      "detail": "features -> ColumnTransformer -> model, fit per fold"
+    },
+    "identifier_scan": {
+      "hard": true,
+      "passed": true,
+      "offending_columns": [],
+      "detail": "columns with unique_ratio>0.95: []"
+    },
+    "single_feature_auc": {
+      "hard": true,
+      "passed": true,
+      "offending_columns": [],
+      "detail": "top single-feature CV AUCs {'title': 0.8, 'Sex': 0.77, 'Pclass': 0.685, 'Fare': 0.678, 'log_fare': 0.678}"
+    },
+    "shuffled_label": {
+      "hard": true,
+      "passed": true,
+      "detail": "ROC-AUC on permuted labels = 0.492 (chance \u2248 0.5)"
+    },
+    "beats_baseline": {
+      "hard": true,
+      "passed": true,
+      "detail": "roc_auc gain over dummy_stratified = +0.389"
+    },
+    "cv_stability": {
+      "hard": false,
+      "passed": true,
+      "detail": "roc_auc std = 0.021"
+    },
+    "multi_metric": {
+      "hard": false,
+      "passed": true,
+      "detail": "6 metrics: ['accuracy', 'balanced_accuracy', 'f1', 'roc_auc', 'average_precision', 'brier']"
+    },
+    "suspicious_gain": {
+      "hard": false,
+      "passed": true,
+      "detail": "gain over logistic regression = +0.011"
+    }
+  },
+  "critic_output": {
+    "verdict": "go",
+    "failed_probes": [],
+    "required_fixes": [],
+    "warnings": [],
+    "notes": "All probes passed. The model selection process appears robust, with no signs of leakage or overfitting. The system is ready to proceed to the hold-out test split."
+  },
+  "enforced_verdict": "go"
+}

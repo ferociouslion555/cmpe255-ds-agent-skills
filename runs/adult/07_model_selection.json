@@ -1,0 +1,18 @@
+{
+  "candidates_output": {
+    "candidates": [
+      "dummy_most_frequent",
+      "dummy_stratified",
+      "logistic_regression",
+      "random_forest",
+      "hist_gradient_boosting"
+    ],
+    "rationale": "Given the large dataset size (n_train = 39,073) and class imbalance (23.9% minority class), we include both dummy baselines and logistic regression as mandatory models. Random Forest and HistGradientBoosting are added as stronger candidates suited to handle complex interactions and large datasets. The primary metric, average_precision, will be used to evaluate model performance, focusing on the positive class."
+  },
+  "selection_output": {
+    "selected": "hist_gradient_boosting",
+    "runner_up": "random_forest",
+    "rationale": "HistGradientBoostingClassifier achieved the highest mean average_precision (0.818 \u00b1 0.0029), outperforming RandomForestClassifier (0.797 \u00b1 0.0047) by a clear margin. Although HistGradientBoosting is more complex, its superior performance justifies the selection. Both models significantly outperformed the dummy_stratified baseline (0.2387 \u00b1 0.0011), indicating the problem is learnable with these features."
+  },
+  "selected": "hist_gradient_boosting"
+}

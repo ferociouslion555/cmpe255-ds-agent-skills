@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "statement": "Sex is strongly associated with survival (female rate 0.74 vs male 0.19).",
+      "evidence": "target_rate_by_category",
+      "implication": "Use Sex as a key feature in modeling."
+    },
+    {
+      "statement": "Embarked port 'missing' has a perfect positive rate of 1.0, suggesting potential leakage.",
+      "evidence": "target_rate_by_category",
+      "implication": "Investigate 'missing' values in Embarked for data leakage."
+    },
+    {
+      "statement": "Pclass has a strong negative correlation with the target (-0.348) and lower mean for positives (1.941 vs 2.538).",
+      "evidence": "point_biserial, numeric_by_class",
+      "implication": "Incorporate Pclass as a predictive feature."
+    },
+    {
+      "statement": "Fare has a moderate positive correlation with the target (0.275) and higher mean for positives (48.598 vs 21.386).",
+      "evidence": "point_biserial, numeric_by_class",
+      "implication": "Include Fare as a feature in modeling."
+    },
+    {
+      "statement": "Age has a weak negative correlation with the target (-0.073) and slightly lower mean for positives (28.33 vs 30.814).",
+      "evidence": "point_biserial, numeric_by_class",
+      "implication": "Consider Age as a potential feature, but its impact may be limited."
+    }
+  ],
+  "leakage_suspects": [
+    "Embarked"
+  ],
+  "feature_ideas": [
+    "family_size from SibSp + Parch",
+    "interaction between Pclass and Fare"
+  ],
+  "stats": {
+    "target_rate_by_category": {
+      "Sex": {
+        "male": 0.185,
+        "female": 0.743
+      },
+      "Embarked": {
+        "S": 0.328,
+        "C": 0.561,
+        "Q": 0.436,
+        "missing": 1.0
+      }
+    },
+    "numeric_by_class": {
+      "Pclass": {
+        "mean_neg": 2.538,
+        "mean_pos": 1.941
+      },
+      "Age": {
+        "mean_neg": 30.814,
+        "mean_pos": 28.33
+      },
+      "SibSp": {
+        "mean_neg": 0.515,
+        "mean_pos": 0.458
+      },
+      "Parch": {
+        "mean_neg": 0.335,
+        "mean_pos": 0.48
+      },
+      "Fare": {
+        "mean_neg": 21.386,
+        "mean_pos": 48.598
+      }
+    },
+    "point_biserial": {
+      "Pclass": -0.348,
+      "Age": -0.073,
+      "SibSp": -0.026,
+      "Parch": 0.084,
+      "Fare": 0.275
+    },
+    "plots": [
+      "target_rate_by_category.png",
+      "numeric_by_class.png"
+    ]
+  }
+}

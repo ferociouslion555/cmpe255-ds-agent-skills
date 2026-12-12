@@ -1,0 +1,18 @@
+{
+  "candidates_output": {
+    "candidates": [
+      "dummy_most_frequent",
+      "dummy_stratified",
+      "logistic_regression",
+      "random_forest",
+      "hist_gradient_boosting"
+    ],
+    "rationale": "Baselines + linear + two tree ensembles."
+  },
+  "selection_output": {
+    "selected": "hist_gradient_boosting",
+    "runner_up": "random_forest",
+    "rationale": "Best mean primary metric with the one-std simplicity rule."
+  },
+  "selected": "hist_gradient_boosting"
+}

@@ -1,0 +1,37 @@
+{
+  "problem_type": "binary_classification",
+  "primary_metric": "roc_auc",
+  "secondary_metrics": [
+    "accuracy",
+    "balanced_accuracy",
+    "f1",
+    "roc_auc",
+    "average_precision",
+    "brier"
+  ],
+  "cv": {
+    "strategy": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true
+  },
+  "split_policy": "one-time stratified 80/20 split; test split locked until critic verdict = go",
+  "exclude_columns": [
+    {
+      "column": "PassengerId",
+      "reason": "row identifier"
+    },
+    {
+      "column": "Name",
+      "reason": "free-text name used as key"
+    },
+    {
+      "column": "Ticket",
+      "reason": "ticket number, likely a unique identifier"
+    }
+  ],
+  "risks": [
+    "class imbalance may affect model performance",
+    "missing values in some columns (e.g., Age, Cabin) could impact feature engineering"
+  ],
+  "rationale": "The minority class share is 0.383, which is below 0.5 but above 0.35, making roc_auc a suitable primary metric for threshold-free ranking. Excluding identifiers and unique keys ensures no data leakage. The stratified 80/20 split maintains class balance in both training and test sets."
+}

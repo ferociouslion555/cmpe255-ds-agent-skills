@@ -1,0 +1,52 @@
+[
+  {
+    "t": 0.0,
+    "stage": "split",
+    "msg": "stratified 80/20 split, seed 42: train 712, test 179 (locked)"
+  },
+  {
+    "t": 0.0,
+    "stage": "planner",
+    "msg": "primary metric = roc_auc; excluded ['PassengerId', 'Name', 'Ticket']"
+  },
+  {
+    "t": 0.0,
+    "stage": "profiler",
+    "msg": "keep numeric ['Pclass', 'Age', 'SibSp', 'Parch', 'Fare'], categorical ['Sex', 'Embarked']"
+  },
+  {
+    "t": 0.3,
+    "stage": "eda",
+    "msg": "5 findings; leakage suspects []"
+  },
+  {
+    "t": 0.3,
+    "stage": "feature_engineer",
+    "msg": "features ['title', 'family_size', 'cabin_missing']"
+  },
+  {
+    "t": 0.3,
+    "stage": "modeler",
+    "msg": "candidates ['dummy_most_frequent', 'dummy_stratified', 'logistic_regression', 'random_forest', 'hist_gradient_boosting', 'svc_rbf']; running nested CV ..."
+  },
+  {
+    "t": 25.6,
+    "stage": "modeler",
+    "msg": "selected logistic_regression"
+  },
+  {
+    "t": 26.3,
+    "stage": "critic",
+    "msg": "round 0: verdict = GO; hard failures []"
+  },
+  {
+    "t": 26.3,
+    "stage": "vault",
+    "msg": "test split released (1st and only access)"
+  },
+  {
+    "t": 26.4,
+    "stage": "holdout",
+    "msg": "logistic_regression: roc_auc = 0.8714"
+  }
+]

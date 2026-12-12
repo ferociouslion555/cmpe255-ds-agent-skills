@@ -1,0 +1,85 @@
+{
+  "agent_output": {
+    "features": [
+      {
+        "op": "diff_cols",
+        "columns": [
+          "capital-gain",
+          "capital-loss"
+        ],
+        "name": "capital_net",
+        "type": "numeric",
+        "why": "net capital income"
+      },
+      {
+        "op": "log1p",
+        "column": "capital-gain",
+        "name": "log_capital_gain",
+        "type": "numeric",
+        "why": "heavy right tail"
+      }
+    ],
+    "drop_after_engineering": [],
+    "rationale": "Small set of fold-safe features tied to EDA findings."
+  },
+  "enforced_spec": {
+    "spec": [
+      {
+        "op": "diff_cols",
+        "name": "capital_net",
+        "type": "numeric",
+        "why": "net capital income",
+        "columns": [
+          "capital-gain",
+          "capital-loss"
+        ]
+      },
+      {
+        "op": "log1p",
+        "name": "log_capital_gain",
+        "type": "numeric",
+        "why": "heavy right tail",
+        "column": "capital-gain"
+      }
+    ],
+    "num": [
+      "age",
+      "fnlwgt",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week",
+      "capital_net",
+      "log_capital_gain"
+    ],
+    "cat": [
+      "workclass",
+      "education",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native-country"
+    ],
+    "keep": [
+      "age",
+      "fnlwgt",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week",
+      "capital_net",
+      "log_capital_gain",
+      "workclass",
+      "education",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native-country"
+    ],
+    "rationale": "Small set of fold-safe features tied to EDA findings."
+  }
+}

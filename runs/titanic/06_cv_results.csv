@@ -1,0 +1,6 @@
+model,accuracy_mean,accuracy_std,balanced_accuracy_mean,balanced_accuracy_std,f1_mean,f1_std,roc_auc_mean,roc_auc_std,average_precision_mean,average_precision_std,brier_mean,brier_std
+dummy_most_frequent,0.6166,0.0027,0.5,0.0,0.0,0.0,0.5,0.0,0.3834,0.0027,0.3834,0.0027
+dummy_stratified,0.531,0.0389,0.4977,0.0416,0.3674,0.0539,0.4977,0.0416,0.3852,0.0221,0.469,0.0389
+logistic_regression,0.8188,0.0299,0.8061,0.028,0.7613,0.0348,0.8753,0.019,0.8512,0.0258,0.1318,0.0112
+random_forest,0.8245,0.02,0.8064,0.0164,0.7612,0.0207,0.8861,0.0204,0.8658,0.0273,0.1232,0.0109
+hist_gradient_boosting,0.8245,0.0261,0.8086,0.0197,0.7647,0.0249,0.8864,0.0213,0.8665,0.0222,0.1222,0.0137

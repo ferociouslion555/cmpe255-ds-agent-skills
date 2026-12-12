@@ -1,0 +1,198 @@
+{
+  "PassengerId": {
+    "dtype": "int64",
+    "is_numeric": true,
+    "missing_pct": 0.0,
+    "n_unique": 712,
+    "unique_ratio": 1.0,
+    "top_values": {
+      "693": 1,
+      "482": 1,
+      "528": 1,
+      "856": 1,
+      "802": 1
+    },
+    "mean": 444.406,
+    "std": 257.466,
+    "min": 1.0,
+    "50%": 439.5,
+    "max": 891.0
+  },
+  "Pclass": {
+    "dtype": "int64",
+    "is_numeric": true,
+    "missing_pct": 0.0,
+    "n_unique": 3,
+    "unique_ratio": 0.004,
+    "top_values": {
+      "3": 391,
+      "1": 171,
+      "2": 150
+    },
+    "mean": 2.309,
+    "std": 0.834,
+    "min": 1.0,
+    "50%": 3.0,
+    "max": 3.0
+  },
+  "Name": {
+    "dtype": "str",
+    "is_numeric": false,
+    "missing_pct": 0.0,
+    "n_unique": 712,
+    "unique_ratio": 1.0,
+    "top_values": {
+      "Lam, Mr. Ali": 1,
+      "Frost, Mr. Anthony Wood \"Archie\"": 1,
+      "Farthing, Mr. John": 1,
+      "Aks, Mrs. Sam (Leah Rosen)": 1,
+      "Collyer, Mrs. Harvey (Charlotte Annie Tate)": 1
+    }
+  },
+  "Sex": {
+    "dtype": "str",
+    "is_numeric": false,
+    "missing_pct": 0.0,
+    "n_unique": 2,
+    "unique_ratio": 0.003,
+    "top_values": {
+      "male": 459,
+      "female": 253
+    }
+  },
+  "Age": {
+    "dtype": "float64",
+    "is_numeric": true,
+    "missing_pct": 19.24,
+    "n_unique": 85,
+    "unique_ratio": 0.119,
+    "top_values": {
+      "22.0": 26,
+      "18.0": 23,
+      "24.0": 22,
+      "21.0": 21,
+      "19.0": 21
+    },
+    "mean": 29.808,
+    "std": 14.485,
+    "min": 0.42,
+    "50%": 28.5,
+    "max": 80.0
+  },
+  "SibSp": {
+    "dtype": "int64",
+    "is_numeric": true,
+    "missing_pct": 0.0,
+    "n_unique": 7,
+    "unique_ratio": 0.01,
+    "top_values": {
+      "0": 494,
+      "1": 164,
+      "2": 21,
+      "4": 15,
+      "3": 10
+    },
+    "mean": 0.493,
+    "std": 1.061,
+    "min": 0.0,
+    "50%": 0.0,
+    "max": 8.0
+  },
+  "Parch": {
+    "dtype": "int64",
+    "is_numeric": true,
+    "missing_pct": 0.0,
+    "n_unique": 7,
+    "unique_ratio": 0.01,
+    "top_values": {
+      "0": 542,
+      "1": 94,
+      "2": 61,
+      "5": 5,
+      "3": 5
+    },
+    "mean": 0.39,
+    "std": 0.838,
+    "min": 0.0,
+    "50%": 0.0,
+    "max": 6.0
+  },
+  "Ticket": {
+    "dtype": "str",
+    "is_numeric": false,
+    "missing_pct": 0.0,
+    "n_unique": 571,
+    "unique_ratio": 0.802,
+    "top_values": {
+      "1601": 6,
+      "347082": 6,
+      "CA. 2343": 5,
+      "347088": 5,
+      "3101295": 5
+    }
+  },
+  "Fare": {
+    "dtype": "float64",
+    "is_numeric": true,
+    "missing_pct": 0.0,
+    "n_unique": 226,
+    "unique_ratio": 0.317,
+    "top_values": {
+      "13.0": 33,
+      "7.8958": 32,
+      "8.05": 32,
+      "26.0": 25,
+      "7.75": 21
+    },
+    "mean": 31.82,
+    "std": 48.059,
+    "min": 0.0,
+    "50%": 14.454,
+    "max": 512.329
+  },
+  "Cabin": {
+    "dtype": "str",
+    "is_numeric": false,
+    "missing_pct": 77.53,
+    "n_unique": 127,
+    "unique_ratio": 0.178,
+    "top_values": {
+      "G6": 4,
+      "F33": 3,
+      "F2": 3,
+      "E101": 3,
+      "E44": 2
+    }
+  },
+  "Embarked": {
+    "dtype": "str",
+    "is_numeric": false,
+    "missing_pct": 0.28,
+    "n_unique": 3,
+    "unique_ratio": 0.004,
+    "top_values": {
+      "S": 516,
+      "C": 139,
+      "Q": 55
+    }
+  },
+  "leak_score": {
+    "dtype": "float64",
+    "is_numeric": true,
+    "missing_pct": 0.0,
+    "n_unique": 712,
+    "unique_ratio": 1.0,
+    "top_values": {
+      "0.8952053653139891": 1,
+      "0.14332145066061727": 1,
+      "0.013148581680545219": 1,
+      "0.8013985221865293": 1,
+      "0.691630117264194": 1
+    },
+    "mean": 0.304,
+    "std": 0.4,
+    "min": -0.25,
+    "50%": 0.082,
+    "max": 1.091
+  }
+}

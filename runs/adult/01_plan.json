@@ -1,0 +1,25 @@
+{
+  "problem_type": "binary_classification",
+  "primary_metric": "average_precision",
+  "secondary_metrics": [
+    "accuracy",
+    "balanced_accuracy",
+    "f1",
+    "roc_auc",
+    "average_precision",
+    "brier"
+  ],
+  "cv": {
+    "strategy": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true
+  },
+  "split_policy": "one-time stratified 80/20 split; test split locked until critic verdict = go",
+  "exclude_columns": [],
+  "risks": [
+    "class imbalance",
+    "potential for bias in sensitive features (e.g., race, sex)",
+    "high cardinality in categorical features (e.g., native-country, occupation)"
+  ],
+  "rationale": "Given the minority class share of 23.9%, average_precision is chosen as the primary metric to focus on the positive class (>50K). The dataset contains sensitive features like race and sex, which require careful handling to avoid bias. No columns are excluded a priori, but feature engineering and selection will be crucial to manage high cardinality and potential noise."
+}

@@ -1,0 +1,20 @@
+{
+  "dataset": "titanic",
+  "inject_leak": false,
+  "backend": "cohere",
+  "model": "command-a-03-2025",
+  "llm_calls": 8,
+  "seed": 42,
+  "python": "3.11.1",
+  "sklearn": "1.9.1",
+  "revisions": 0,
+  "verdict": "go",
+  "selected": "hist_gradient_boosting",
+  "vault_access_log": [
+    {
+      "by": "orchestrator",
+      "verdict": "go"
+    }
+  ],
+  "runtime_s": 190.4
+}

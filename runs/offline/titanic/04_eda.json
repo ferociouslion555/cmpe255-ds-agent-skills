@@ -1,0 +1,78 @@
+{
+  "findings": [
+    {
+      "statement": "Pclass correlates with the target (r=-0.35)",
+      "evidence": "point-biserial r on train",
+      "implication": "keep"
+    },
+    {
+      "statement": "Fare correlates with the target (r=+0.28)",
+      "evidence": "point-biserial r on train",
+      "implication": "keep"
+    },
+    {
+      "statement": "Parch correlates with the target (r=+0.08)",
+      "evidence": "point-biserial r on train",
+      "implication": "keep"
+    },
+    {
+      "statement": "positive rate varies across Sex levels (spread 0.56)",
+      "evidence": "target rate by level",
+      "implication": "keep"
+    },
+    {
+      "statement": "positive rate varies across Embarked levels (spread 0.67)",
+      "evidence": "target rate by level",
+      "implication": "keep"
+    }
+  ],
+  "leakage_suspects": [],
+  "feature_ideas": [],
+  "stats": {
+    "target_rate_by_category": {
+      "Sex": {
+        "male": 0.185,
+        "female": 0.743
+      },
+      "Embarked": {
+        "S": 0.328,
+        "C": 0.561,
+        "Q": 0.436,
+        "missing": 1.0
+      }
+    },
+    "numeric_by_class": {
+      "Pclass": {
+        "mean_neg": 2.538,
+        "mean_pos": 1.941
+      },
+      "Age": {
+        "mean_neg": 30.814,
+        "mean_pos": 28.33
+      },
+      "SibSp": {
+        "mean_neg": 0.515,
+        "mean_pos": 0.458
+      },
+      "Parch": {
+        "mean_neg": 0.335,
+        "mean_pos": 0.48
+      },
+      "Fare": {
+        "mean_neg": 21.386,
+        "mean_pos": 48.598
+      }
+    },
+    "point_biserial": {
+      "Pclass": -0.348,
+      "Age": -0.073,
+      "SibSp": -0.026,
+      "Parch": 0.084,
+      "Fare": 0.275
+    },
+    "plots": [
+      "target_rate_by_category.png",
+      "numeric_by_class.png"
+    ]
+  }
+}

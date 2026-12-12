@@ -1,0 +1,62 @@
+[
+  {
+    "t": 0.0,
+    "stage": "setup",
+    "msg": "DEMO: injected leak_score = 0.8*y + noise"
+  },
+  {
+    "t": 0.1,
+    "stage": "split",
+    "msg": "stratified 80/20 split, seed 42: train 712, test 179 (locked)"
+  },
+  {
+    "t": 5.7,
+    "stage": "planner",
+    "msg": "primary metric = roc_auc; excluded ['PassengerId', 'Name', 'Ticket', 'leak_score']"
+  },
+  {
+    "t": 10.8,
+    "stage": "profiler",
+    "msg": "keep numeric ['Age', 'Fare'], categorical ['Pclass', 'Sex', 'SibSp', 'Parch', 'Embarked']"
+  },
+  {
+    "t": 18.6,
+    "stage": "eda",
+    "msg": "6 findings; leakage suspects ['Embarked']"
+  },
+  {
+    "t": 23.6,
+    "stage": "guard",
+    "msg": "rejected feature {'op': 'sum_cols', 'columns': ['SibSp', 'Parch'], 'name': 'family_size', 'type': 'numeric', 'why': 'family size may influence survival chances, as larger families could have different evacuation strategies or priorities'} (numeric op on categorical column)"
+  },
+  {
+    "t": 23.6,
+    "stage": "feature_engineer",
+    "msg": "features ['log_fare', 'cabin_missing', 'title']"
+  },
+  {
+    "t": 25.5,
+    "stage": "modeler",
+    "msg": "candidates ['dummy_most_frequent', 'dummy_stratified', 'logistic_regression', 'random_forest', 'hist_gradient_boosting']; running nested CV ..."
+  },
+  {
+    "t": 46.5,
+    "stage": "modeler",
+    "msg": "selected hist_gradient_boosting"
+  },
+  {
+    "t": 49.1,
+    "stage": "critic",
+    "msg": "round 0: verdict = GO; hard failures []"
+  },
+  {
+    "t": 49.1,
+    "stage": "vault",
+    "msg": "test split released (1st and only access)"
+  },
+  {
+    "t": 49.4,
+    "stage": "holdout",
+    "msg": "hist_gradient_boosting: roc_auc = 0.8374"
+  }
+]

@@ -1,0 +1,225 @@
+{
+  "age": {
+    "dtype": "int64",
+    "is_numeric": true,
+    "missing_pct": 0.0,
+    "n_unique": 73,
+    "unique_ratio": 0.002,
+    "top_values": {
+      "35": 1086,
+      "36": 1083,
+      "33": 1082,
+      "23": 1056,
+      "31": 1054
+    },
+    "mean": 38.643,
+    "std": 13.686,
+    "min": 17.0,
+    "50%": 37.0,
+    "max": 90.0
+  },
+  "workclass": {
+    "dtype": "str",
+    "is_numeric": false,
+    "missing_pct": 5.71,
+    "n_unique": 8,
+    "unique_ratio": 0.0,
+    "top_values": {
+      "Private": 27141,
+      "Self-emp-not-inc": 3068,
+      "Local-gov": 2535,
+      "State-gov": 1556,
+      "Self-emp-inc": 1363
+    }
+  },
+  "fnlwgt": {
+    "dtype": "int64",
+    "is_numeric": true,
+    "missing_pct": 0.0,
+    "n_unique": 24615,
+    "unique_ratio": 0.63,
+    "top_values": {
+      "203488": 20,
+      "120277": 17,
+      "125892": 15,
+      "126569": 15,
+      "99185": 14
+    },
+    "mean": 189992.239,
+    "std": 105476.844,
+    "min": 13769.0,
+    "50%": 178615.0,
+    "max": 1490400.0
+  },
+  "education": {
+    "dtype": "str",
+    "is_numeric": false,
+    "missing_pct": 0.0,
+    "n_unique": 16,
+    "unique_ratio": 0.0,
+    "top_values": {
+      "HS-grad": 12582,
+      "Some-college": 8739,
+      "Bachelors": 6379,
+      "Masters": 2131,
+      "Assoc-voc": 1657
+    }
+  },
+  "education-num": {
+    "dtype": "int64",
+    "is_numeric": true,
+    "missing_pct": 0.0,
+    "n_unique": 16,
+    "unique_ratio": 0.0,
+    "top_values": {
+      "9": 12582,
+      "10": 8739,
+      "13": 6379,
+      "14": 2131,
+      "11": 1657
+    },
+    "mean": 10.07,
+    "std": 2.574,
+    "min": 1.0,
+    "50%": 10.0,
+    "max": 16.0
+  },
+  "marital-status": {
+    "dtype": "str",
+    "is_numeric": false,
+    "missing_pct": 0.0,
+    "n_unique": 7,
+    "unique_ratio": 0.0,
+    "top_values": {
+      "Married-civ-spouse": 17951,
+      "Never-married": 12835,
+      "Divorced": 5298,
+      "Separated": 1233,
+      "Widowed": 1226
+    }
+  },
+  "occupation": {
+    "dtype": "str",
+    "is_numeric": false,
+    "missing_pct": 5.74,
+    "n_unique": 14,
+    "unique_ratio": 0.0,
+    "top_values": {
+      "Prof-specialty": 4915,
+      "Exec-managerial": 4893,
+      "Craft-repair": 4872,
+      "Adm-clerical": 4466,
+      "Sales": 4413
+    }
+  },
+  "relationship": {
+    "dtype": "str",
+    "is_numeric": false,
+    "missing_pct": 0.0,
+    "n_unique": 6,
+    "unique_ratio": 0.0,
+    "top_values": {
+      "Husband": 15822,
+      "Not-in-family": 10061,
+      "Own-child": 6033,
+      "Unmarried": 4087,
+      "Wife": 1852
+    }
+  },
+  "race": {
+    "dtype": "str",
+    "is_numeric": false,
+    "missing_pct": 0.0,
+    "n_unique": 5,
+    "unique_ratio": 0.0,
+    "top_values": {
+      "White": 33414,
+      "Black": 3741,
+      "Asian-Pac-Islander": 1215,
+      "Amer-Indian-Eskimo": 366,
+      "Other": 337
+    }
+  },
+  "sex": {
+    "dtype": "str",
+    "is_numeric": false,
+    "missing_pct": 0.0,
+    "n_unique": 2,
+    "unique_ratio": 0.0,
+    "top_values": {
+      "Male": 26170,
+      "Female": 12903
+    }
+  },
+  "capital-gain": {
+    "dtype": "int64",
+    "is_numeric": true,
+    "missing_pct": 0.0,
+    "n_unique": 121,
+    "unique_ratio": 0.003,
+    "top_values": {
+      "0": 35883,
+      "15024": 409,
+      "7688": 345,
+      "7298": 287,
+      "99999": 181
+    },
+    "mean": 1038.041,
+    "std": 7204.953,
+    "min": 0.0,
+    "50%": 0.0,
+    "max": 99999.0
+  },
+  "capital-loss": {
+    "dtype": "int64",
+    "is_numeric": true,
+    "missing_pct": 0.0,
+    "n_unique": 93,
+    "unique_ratio": 0.002,
+    "top_values": {
+      "0": 37259,
+      "1902": 233,
+      "1977": 203,
+      "1887": 190,
+      "1485": 62
+    },
+    "mean": 86.808,
+    "std": 401.277,
+    "min": 0.0,
+    "50%": 0.0,
+    "max": 4356.0
+  },
+  "hours-per-week": {
+    "dtype": "int64",
+    "is_numeric": true,
+    "missing_pct": 0.0,
+    "n_unique": 95,
+    "unique_ratio": 0.002,
+    "top_values": {
+      "40": 18168,
+      "50": 3398,
+      "45": 2226,
+      "60": 1758,
+      "35": 1546
+    },
+    "mean": 40.477,
+    "std": 12.401,
+    "min": 1.0,
+    "50%": 40.0,
+    "max": 99.0
+  },
+  "native-country": {
+    "dtype": "str",
+    "is_numeric": false,
+    "missing_pct": 1.76,
+    "n_unique": 41,
+    "unique_ratio": 0.001,
+    "top_values": {
+      "United-States": 35059,
+      "Mexico": 790,
+      "Philippines": 231,
+      "Germany": 159,
+      "Puerto-Rico": 143
+    }
+  }
+}

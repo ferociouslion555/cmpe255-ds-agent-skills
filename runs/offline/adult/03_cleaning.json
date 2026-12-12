@@ -1,0 +1,39 @@
+{
+  "agent_output": {
+    "column_actions": {
+      "age": "numeric",
+      "workclass": "categorical",
+      "fnlwgt": "numeric",
+      "education": "categorical",
+      "education-num": "numeric",
+      "marital-status": "categorical",
+      "occupation": "categorical",
+      "relationship": "categorical",
+      "race": "categorical",
+      "sex": "categorical",
+      "capital-gain": "numeric",
+      "capital-loss": "numeric",
+      "hours-per-week": "numeric",
+      "native-country": "categorical"
+    },
+    "issues": [],
+    "requests_for_feature_engineer": [],
+    "rationale": "Applied the SKILL.md menu rules column by column."
+  },
+  "enforced_actions": {
+    "age": "numeric",
+    "workclass": "categorical",
+    "fnlwgt": "numeric",
+    "education": "categorical",
+    "education-num": "numeric",
+    "marital-status": "categorical",
+    "occupation": "categorical",
+    "relationship": "categorical",
+    "race": "categorical",
+    "sex": "categorical",
+    "capital-gain": "numeric",
+    "capital-loss": "numeric",
+    "hours-per-week": "numeric",
+    "native-country": "categorical"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "agent_output": {
+    "features": [
+      {
+        "op": "missing_flag",
+        "column": "occupation",
+        "name": "occupation_missing",
+        "type": "numeric",
+        "why": "Missing occupation data might indicate underemployment or unemployment, which could be predictive of income."
+      },
+      {
+        "op": "sum_cols",
+        "columns": [
+          "capital-gain",
+          "capital-loss"
+        ],
+        "name": "net_capital",
+        "type": "numeric",
+        "why": "Net capital (gain minus loss) is a more direct indicator of financial health than gains or losses alone."
+      },
+      {
+        "op": "log1p",
+        "column": "hours-per-week",
+        "name": "log_hours_per_week",
+        "type": "numeric",
+        "why": "Log transformation can help normalize the right-skewed distribution of hours worked per week, improving model performance."
+      },
+      {
+        "op": "title_from_text",
+        "column": "occupation",
+        "name": "occupation_title",
+        "type": "categorical",
+        "why": "Extracting titles from occupation can capture high-level job categories that are predictive of income."
+      }
+    ],
+    "drop_after_engineering": [
+      "occupation"
+    ],
+    "rationale": "The proposed features focus on capturing financial health, employment status, and occupational categories, which are strongly associated with income based on EDA findings. Missing occupation data and net capital are added as numeric features, while log-transformed hours worked and occupation titles are included to improve model robustness and capture categorical insights."
+  },
+  "enforced_spec": {
+    "spec": [
+      {
+        "op": "missing_flag",
+        "name": "occupation_missing",
+        "type": "numeric",
+        "why": "Missing occupation data might indicate underemployment or unemployment, which could be predictive of income.",
+        "column": "occupation"
+      },
+      {
+        "op": "sum_cols",
+        "name": "net_capital",
+        "type": "numeric",
+        "why": "Net capital (gain minus loss) is a more direct indicator of financial health than gains or losses alone.",
+        "columns": [
+          "capital-gain",
+          "capital-loss"
+        ]
+      },
+      {
+        "op": "log1p",
+        "name": "log_hours_per_week",
+        "type": "numeric",
+        "why": "Log transformation can help normalize the right-skewed distribution of hours worked per week, improving model performance.",
+        "column": "hours-per-week"
+      },
+      {
+        "op": "title_from_text",
+        "name": "occupation_title",
+        "type": "categorical",
+        "why": "Extracting titles from occupation can capture high-level job categories that are predictive of income.",
+        "column": "occupation"
+      }
+    ],
+    "num": [
+      "age",
+      "fnlwgt",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week",
+      "occupation_missing",
+      "net_capital",
+      "log_hours_per_week"
+    ],
+    "cat": [
+      "workclass",
+      "education",
+      "marital-status",
+      "relationship",
+      "race",
+      "sex",
+      "native-country",
+      "occupation_title"
+    ],
+    "keep": [
+      "age",
+      "fnlwgt",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week",
+      "occupation_missing",
+      "net_capital",
+      "log_hours_per_week",
+      "workclass",
+      "education",
+      "marital-status",
+      "relationship",
+      "race",
+      "sex",
+      "native-country",
+      "occupation_title"
+    ],
+    "rationale": "The proposed features focus on capturing financial health, employment status, and occupational categories, which are strongly associated with income based on EDA findings. Missing occupation data and net capital are added as numeric features, while log-transformed hours worked and occupation titles are included to improve model robustness and capture categorical insights."
+  }
+}

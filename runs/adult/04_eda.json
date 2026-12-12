@@ -1,0 +1,149 @@
+{
+  "findings": [
+    {
+      "statement": "Marital status is strongly associated with income (Married-civ-spouse rate 0.445 vs Never-married 0.046).",
+      "evidence": "target_rate_by_category",
+      "implication": "Consider marital-status as a key feature for predicting income."
+    },
+    {
+      "statement": "Education level shows a strong correlation with income (Bachelors rate 0.414, Masters 0.55).",
+      "evidence": "target_rate_by_category",
+      "implication": "Education features (education, education-num) are likely important predictors."
+    },
+    {
+      "statement": "Occupation type is highly predictive of income (Exec-managerial rate 0.473, Other-service 0.041).",
+      "evidence": "target_rate_by_category",
+      "implication": "Occupation could be a critical feature in the model."
+    },
+    {
+      "statement": "Age has a moderate positive correlation with income (mean age: negative class 36.88, positive class 44.24).",
+      "evidence": "numeric_by_class",
+      "implication": "Age may be a useful feature for distinguishing income classes."
+    },
+    {
+      "statement": "Capital gains show a large difference between income classes (mean: negative class 144.18, positive class 3879.97).",
+      "evidence": "numeric_by_class",
+      "implication": "Capital-gain is likely a strong predictor of income."
+    },
+    {
+      "statement": "Education-num has a strong positive correlation with income (correlation 0.335).",
+      "evidence": "point_biserial",
+      "implication": "Consider using education-num as a numeric feature in the model."
+    }
+  ],
+  "leakage_suspects": [],
+  "feature_ideas": [
+    "Combine education and education-num into a single feature.",
+    "Create a new feature indicating whether the person is married (from marital-status)."
+  ],
+  "stats": {
+    "target_rate_by_category": {
+      "workclass": {
+        "Private": 0.217,
+        "Self-emp-not-inc": 0.279,
+        "Local-gov": 0.303,
+        "missing": 0.094,
+        "State-gov": 0.271,
+        "Self-emp-inc": 0.548,
+        "Federal-gov": 0.391,
+        "Without-pay": 0.105
+      },
+      "education": {
+        "HS-grad": 0.158,
+        "Some-college": 0.192,
+        "Bachelors": 0.414,
+        "Masters": 0.55,
+        "Assoc-voc": 0.247,
+        "11th": 0.05,
+        "Assoc-acdm": 0.26,
+        "10th": 0.058
+      },
+      "marital-status": {
+        "Married-civ-spouse": 0.445,
+        "Never-married": 0.046,
+        "Divorced": 0.103,
+        "Separated": 0.06,
+        "Widowed": 0.086,
+        "Married-spouse-absent": 0.086,
+        "Married-AF-spouse": 0.393
+      },
+      "occupation": {
+        "Prof-specialty": 0.456,
+        "Exec-managerial": 0.473,
+        "Craft-repair": 0.226,
+        "Adm-clerical": 0.137,
+        "Sales": 0.272,
+        "Other-service": 0.041,
+        "Machine-op-inspct": 0.117,
+        "missing": 0.094
+      },
+      "relationship": {
+        "Husband": 0.447,
+        "Not-in-family": 0.102,
+        "Own-child": 0.015,
+        "Unmarried": 0.06,
+        "Wife": 0.472,
+        "Other-relative": 0.033
+      },
+      "race": {
+        "White": 0.254,
+        "Black": 0.119,
+        "Asian-Pac-Islander": 0.272,
+        "Amer-Indian-Eskimo": 0.126,
+        "Other": 0.116
+      },
+      "sex": {
+        "Male": 0.304,
+        "Female": 0.109
+      },
+      "native-country": {
+        "United-States": 0.244,
+        "Mexico": 0.053,
+        "missing": 0.257,
+        "Philippines": 0.312,
+        "Germany": 0.289,
+        "Puerto-Rico": 0.112,
+        "Canada": 0.338,
+        "El-Salvador": 0.056
+      }
+    },
+    "numeric_by_class": {
+      "age": {
+        "mean_neg": 36.884,
+        "mean_pos": 44.239
+      },
+      "fnlwgt": {
+        "mean_neg": 190320.842,
+        "mean_pos": 188947.486
+      },
+      "education-num": {
+        "mean_neg": 9.586,
+        "mean_pos": 11.609
+      },
+      "capital-gain": {
+        "mean_neg": 144.177,
+        "mean_pos": 3879.969
+      },
+      "capital-loss": {
+        "mean_neg": 54.0,
+        "mean_pos": 191.115
+      },
+      "hours-per-week": {
+        "mean_neg": 38.873,
+        "mean_pos": 45.575
+      }
+    },
+    "point_biserial": {
+      "age": 0.229,
+      "fnlwgt": -0.006,
+      "education-num": 0.335,
+      "capital-gain": 0.221,
+      "capital-loss": 0.146,
+      "hours-per-week": 0.231
+    },
+    "plots": [
+      "target_rate_by_category.png",
+      "numeric_by_class.png"
+    ]
+  }
+}

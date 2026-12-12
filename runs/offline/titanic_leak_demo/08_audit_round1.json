@@ -1,0 +1,153 @@
+{
+  "round": 1,
+  "selected": "logistic_regression",
+  "cv_results": [
+    {
+      "model": "dummy_most_frequent",
+      "accuracy_mean": 0.6166,
+      "accuracy_std": 0.0027,
+      "balanced_accuracy_mean": 0.5,
+      "balanced_accuracy_std": 0.0,
+      "f1_mean": 0.0,
+      "f1_std": 0.0,
+      "roc_auc_mean": 0.5,
+      "roc_auc_std": 0.0,
+      "average_precision_mean": 0.3834,
+      "average_precision_std": 0.0027,
+      "brier_mean": 0.3834,
+      "brier_std": 0.0027
+    },
+    {
+      "model": "dummy_stratified",
+      "accuracy_mean": 0.531,
+      "accuracy_std": 0.0389,
+      "balanced_accuracy_mean": 0.4977,
+      "balanced_accuracy_std": 0.0416,
+      "f1_mean": 0.3674,
+      "f1_std": 0.0539,
+      "roc_auc_mean": 0.4977,
+      "roc_auc_std": 0.0416,
+      "average_precision_mean": 0.3852,
+      "average_precision_std": 0.0221,
+      "brier_mean": 0.469,
+      "brier_std": 0.0389
+    },
+    {
+      "model": "logistic_regression",
+      "accuracy_mean": 0.8202,
+      "accuracy_std": 0.0352,
+      "balanced_accuracy_mean": 0.8086,
+      "balanced_accuracy_std": 0.0336,
+      "f1_mean": 0.7646,
+      "f1_std": 0.0416,
+      "roc_auc_mean": 0.8717,
+      "roc_auc_std": 0.0178,
+      "average_precision_mean": 0.8481,
+      "average_precision_std": 0.0269,
+      "brier_mean": 0.1323,
+      "brier_std": 0.0102
+    },
+    {
+      "model": "random_forest",
+      "accuracy_mean": 0.8174,
+      "accuracy_std": 0.0186,
+      "balanced_accuracy_mean": 0.7924,
+      "balanced_accuracy_std": 0.0192,
+      "f1_mean": 0.7419,
+      "f1_std": 0.0267,
+      "roc_auc_mean": 0.8811,
+      "roc_auc_std": 0.0259,
+      "average_precision_mean": 0.8646,
+      "average_precision_std": 0.031,
+      "brier_mean": 0.1251,
+      "brier_std": 0.0114
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "accuracy_mean": 0.8244,
+      "accuracy_std": 0.0291,
+      "balanced_accuracy_mean": 0.8086,
+      "balanced_accuracy_std": 0.0234,
+      "f1_mean": 0.7648,
+      "f1_std": 0.0296,
+      "roc_auc_mean": 0.8855,
+      "roc_auc_std": 0.02,
+      "average_precision_mean": 0.8625,
+      "average_precision_std": 0.0247,
+      "brier_mean": 0.1228,
+      "brier_std": 0.0145
+    },
+    {
+      "model": "svc_rbf",
+      "accuracy_mean": 0.8273,
+      "accuracy_std": 0.012,
+      "balanced_accuracy_mean": 0.808,
+      "balanced_accuracy_std": 0.0125,
+      "f1_mean": 0.7629,
+      "f1_std": 0.0166,
+      "roc_auc_mean": 0.8677,
+      "roc_auc_std": 0.0292,
+      "average_precision_mean": 0.8439,
+      "average_precision_std": 0.0306,
+      "brier_mean": 0.1318,
+      "brier_std": 0.0123
+    }
+  ],
+  "probes": {
+    "test_vault_untouched": {
+      "hard": true,
+      "passed": true,
+      "detail": "access log length 0"
+    },
+    "pipeline_integrity": {
+      "hard": true,
+      "passed": true,
+      "detail": "features -> ColumnTransformer -> model, fit per fold"
+    },
+    "identifier_scan": {
+      "hard": true,
+      "passed": true,
+      "offending_columns": [],
+      "detail": "columns with unique_ratio>0.95: []"
+    },
+    "single_feature_auc": {
+      "hard": true,
+      "passed": true,
+      "offending_columns": [],
+      "detail": "top single-feature CV AUCs {'title': 0.8, 'Sex': 0.77, 'Pclass': 0.685, 'Fare': 0.678, 'family_size': 0.655}"
+    },
+    "shuffled_label": {
+      "hard": true,
+      "passed": true,
+      "detail": "ROC-AUC on permuted labels = 0.539 (chance \u2248 0.5)"
+    },
+    "beats_baseline": {
+      "hard": true,
+      "passed": true,
+      "detail": "roc_auc gain over dummy_stratified = +0.374"
+    },
+    "cv_stability": {
+      "hard": false,
+      "passed": true,
+      "detail": "roc_auc std = 0.018"
+    },
+    "multi_metric": {
+      "hard": false,
+      "passed": true,
+      "detail": "6 metrics: ['accuracy', 'balanced_accuracy', 'f1', 'roc_auc', 'average_precision', 'brier']"
+    },
+    "suspicious_gain": {
+      "hard": false,
+      "passed": true,
+      "detail": "gain over logistic regression = +0.000"
+    }
+  },
+  "critic_output": {
+    "verdict": "go",
+    "failed_probes": [],
+    "required_fixes": [],
+    "warnings": [],
+    "notes": "Verdict follows the probe table in SKILL.md."
+  },
+  "enforced_verdict": "go"
+}
