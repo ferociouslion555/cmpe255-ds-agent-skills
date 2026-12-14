@@ -2,7 +2,7 @@
 
 CMPE 255 Data Mining · Midterm assignment · Ameya Mathew (SJSU)
 
-**Video walkthrough:** _add YouTube link here_
+**Video walkthrough:** https://www.youtube.com/watch?v=Q67WRWfDJ74
 
 This repository contains seven `SKILL.md` skills and a multi-agent system that applies
 them end to end on two tabular classification datasets, **Titanic** and **Adult Income**.
